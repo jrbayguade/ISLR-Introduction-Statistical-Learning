@@ -1,0 +1,20 @@
+# Entorn virtual
+env/
+venv/
+ENV/
+
+# Carpetes de sortida i resultats temporals
+output/
+
+# Configuració de l'editor
+.vscode/
+
+# Fitxers de sistema i del SO
+.DS_Store
+__MACOSX/
+._*
+
+# Jupyter Notebook checkpoints (molt recomanable per evitar petjades innecessàries)
+.ipynb_checkpoints/
+**/__pycache__/
+*.py[cod]env/
