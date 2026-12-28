@@ -1,0 +1,22 @@
+# Entorn únic del projecte, instal·lat a ./env
+# Crear:       conda env create -p ./env -f environment.yml
+# Actualitzar: conda env update -p ./env -f environment.yml
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pandas
+  - scipy
+  - statsmodels
+  - matplotlib
+  - seaborn
+  - scikit-learn
+  - jupyterlab
+  - ipykernel
+  - pip:
+      - pyreadstat
+      - plotly
+      - graphviz
+      - tensorflow

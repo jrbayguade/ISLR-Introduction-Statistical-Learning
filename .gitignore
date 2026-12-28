@@ -18,3 +18,6 @@ __MACOSX/
 .ipynb_checkpoints/
 **/__pycache__/
 *.py[cod]env/
+
+# Repositori git independent
+kaggle/

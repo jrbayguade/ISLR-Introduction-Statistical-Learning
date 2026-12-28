@@ -1,45 +1,62 @@
-<pre align="center">
-  ___  ____  _     ____  
- |_ _|/ ___|| |   |  _ \ 
-  | | \___ \| |   | |_) |
-  | |  ___) | |___|  _ <
- |___||____/|_____|_| \_\
+# Aprenentatge estadístic
 
-     STATISTICAL LEARNING
-  ──────────────────────────
-    DATA  ·  MODELS  ·  INFERENCE
-</pre>
+Exercicis i pràctiques d'aprenentatge estadístic (UNIR), amb Python i Jupyter a VS Code.
 
-# Introduction to Statistical Learning (ISLR)
+## Entorn
 
-Welcome to this repository, dedicated to exercises, practical applications, and implementations from **[An Introduction to Statistical Learning (ISLR)](https://www.statlearning.com/)**. This work is developed as part of my studies for the Bachelor's Degree in Data Science at **[UNIR (Universidad Internacional de La Rioja)](https://www.unir.net/ingenieria/grado-ciencia-datos/)**.
+El projecte fa servir **un sol intèrpret**: `./env/bin/python` (Python 3.11).
 
----
+La carpeta `env/` no es puja a git. Es reconstrueix a partir d'`environment.yml`.
 
-## 📚 Overview
+### Primera vegada en un ordinador nou
 
-This repository serves as a workspace for exploring fundamental statistical learning and machine learning concepts using Python. It bridges theoretical foundations with hands-on exploratory data analysis and predictive modeling.
+```bash
+conda env create -p ./env -f environment.yml
+```
 
-### Core Topics:
-* **Exploratory Data Analysis (EDA):** Statistical summaries, correlation analysis, and dataset inspection (e.g., Boston housing, Auto datasets).
-* **Regression Analysis:** Linear, Multiple, and Polynomial Regression.
-* **Classification:** Logistic Regression, LDA, QDA, and K-Nearest Neighbors.
-* **Resampling Methods:** Cross-Validation and Bootstrap techniques.
-* **Model Selection & Regularization:** Ridge and Lasso regression.
-* **Advanced & Unsupervised Learning:** Tree-based methods, clustering, and PCA.
+### A VS Code
 
----
+1. `Ctrl+Shift+P` → **Python: Select Interpreter** → `./env/bin/python`.
+2. En un notebook, a dalt a la dreta: **Select Kernel** → `env`.
 
-## 🗂️ Repository Structure
+VS Code recorda la tria, o sigui que normalment només cal fer-ho una vegada.
 
-* `*.ipynb` – Jupyter Notebooks containing structured chapter labs and exercises.
-* `data_sources/` – CSV files and raw data used across the analyses.
-* `*.py` – Supplementary Python scripts and modular code utilities.
+### Cal fer `conda activate`?
 
----
+- **A VS Code, no.** Els notebooks, l'execució i el depurador fan servir directament l'intèrpret triat.
+- **En un terminal, sí**, si hi vols fer servir `python`, `pip` o `jupyter`. Des de l'arrel del projecte:
 
-## 🛠️ Tech Stack & Environment
+```bash
+conda activate ./env
+```
 
-* **Language:** Python
-* **Key Libraries:** Pandas, NumPy, Scikit-Learn, Statsmodels, Matplotlib, Seaborn
-* **Environment:** WSL2 / Linux, Jupyter Notebooks, VS Code
+Els terminals nous de VS Code solen activar-lo sols. Per comprovar-ho, `which python` ha d'acabar en `aprendizaje_estadistico/env/bin/python`.
+
+### Afegir un paquet
+
+1. Afegeix-lo a `environment.yml`.
+2. Actualitza l'entorn:
+
+```bash
+conda env update -p ./env -f environment.yml
+```
+
+No cal crear cap altre entorn ni cap `.venv`.
+
+## Estructura
+
+| Carpeta | Contingut |
+|---|---|
+| `ISLR_book/` | Exercicis del llibre *An Introduction to Statistical Learning* |
+| `actividad_1/`, `actividad_2/` | Activitats avaluables |
+| `t1/` … `t10/` | Material per temes (notebooks i scripts R) |
+| `kaggle/` | Competicions de Kaggle (cadascuna amb el seu repositori git) |
+| `data_sources/` | Dades compartides |
+| `output/` | Figures generades (no es pugen a git) |
+
+Els mòduls `adspy_shared_utilities*.py` són a `t4/`; els notebooks d'altres temes els importen des d'allà.
+
+## Problemes coneguts
+
+- `t5/Trees_UNIR.ipynb`: l'última cel·la fa servir una variable `model` que no està definida.
+- `t8/Multi_Layer_Perceptron_UNIR.ipynb`: falta el fitxer de dades `CommViolPredUnnormalizedData.txt`.
